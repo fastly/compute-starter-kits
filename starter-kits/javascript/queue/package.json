@@ -3,7 +3,7 @@
   "private": true,
   "dependencies": {
     "@fastly/js-compute": "^4.4.0",
-    "@upstash/redis": "^1.41.0",
+    "@upstash/redis": "^1.41.1",
     "jws": "^4.0.0"
   },
   "devDependencies": {
