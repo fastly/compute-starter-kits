@@ -4,7 +4,7 @@
   "dependencies": {
     "@fastly/hono-fastly-compute": "^0.4.0",
     "@fastly/js-compute": "^4.4.2",
-    "hono": "^4.13.23"
+    "hono": "^4.13.24"
   },
   "devDependencies": {
     "@fastly/cli": "^16.2.0",
