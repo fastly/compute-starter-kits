@@ -13,7 +13,6 @@ topics = ["real-time"]
 [scripts]
 env_vars = ["GOARCH=wasm", "GOOS=wasip1"]
 build = "go build -o bin/main.wasm ."
-post_init = "go get github.com/fastly/compute-sdk-go@latest"
 
 [local_server]
 [local_server.backends]

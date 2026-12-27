@@ -25,4 +25,3 @@ enable = true
 [scripts]
 build = "go build -o bin/main.wasm ."
 env_vars = ["GOARCH=wasm", "GOOS=wasip1"]
-post_init = "go get github.com/fastly/compute-sdk-go@latest"
