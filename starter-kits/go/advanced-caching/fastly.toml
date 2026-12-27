@@ -10,4 +10,3 @@ name = "Advanced Caching in Go"
 [scripts]
 env_vars = ["GOARCH=wasm", "GOOS=wasip1"]
 build = "go build -tags=fsthttp_guest_cache -o bin/main.wasm ."
-post_init = "go get github.com/fastly/compute-sdk-go@latest"

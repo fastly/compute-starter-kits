@@ -39,6 +39,16 @@ runs:
       with:
         kit: ${{ inputs.kit }}
 
+    - name: Check go.mod and go.sum after initialization
+      shell: bash
+      working-directory: ${{ inputs.kit }}
+      run: |
+        changes=$(git status --porcelain --untracked-files=all --no-renames -- go.mod go.sum)
+        if [[ -n "$changes" ]]; then
+          printf '%s\n' "$changes"
+          exit 1
+        fi
+
     - name: Set up Fastly CLI
       uses: fastly/compute-actions/setup@a25cf83ef5c19ef7d86f1eebffcd8f6c02ddc786 # v14
       with:
@@ -49,6 +59,16 @@ runs:
       with:
         project_directory: ${{ inputs.kit }}
         verbose: true
+
+    - name: Check go.mod and go.sum after the build
+      shell: bash
+      working-directory: ${{ inputs.kit }}
+      run: |
+        changes=$(git status --porcelain --untracked-files=all --no-renames -- go.mod go.sum)
+        if [[ -n "$changes" ]]; then
+          printf '%s\n' "$changes"
+          exit 1
+        fi
 
     - name: Run 'go vet'
       shell: bash
