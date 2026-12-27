@@ -2,7 +2,7 @@
 # grouped PRs stay small and mechanical. Urgent changes arrive through the
 # separate, uncapped Dependabot *security* update channel — `update-types`
 # ignore conditions apply to version updates only, never to security updates.
-# See `.github/CLAUDE.md` for the full rationale and known limitations.
+# See `.github/AGENTS.md` for the full rationale and known limitations.
 version: 2
 updates:
   - package-ecosystem: github-actions
