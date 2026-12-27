@@ -5,7 +5,7 @@
     "@fastly/js-compute": "^4.4.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.29.17",
+    "@babel/core": "^7.29.19",
     "@babel/preset-react": "^7.29.17",
     "@fastly/cli": "^16.2.0",
     "babel-loader": "^9.2.1",
