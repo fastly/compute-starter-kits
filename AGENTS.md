@@ -1,12 +1,10 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# AGENTS.md
 
 ## Repository purpose
 
 This monorepo is the canonical source for Fastly Compute starter kits, replacing the set of individually-managed `fastly/compute-starter-kit-*` GitHub repos.
 
-This repo is public, and its git history starts from a squashed initial commit. `CLAUDE.md` is provided publicly on the basis that it's contextual repo documentation rather than a disclosure of anything sensitive. Keep it that way — setup-specific values (service IDs, KV store IDs, tokens, temporary/preview hostnames such as `*.edgecompute.app`) must never be written here; document the env var *name* and where the value lives instead, as the "Secrets" section does. The production domain `compute-starter-kits.fastly.dev` is *not* in that category — it's public, discoverable from the Fastly CLI's own source, and documented in `README.md`.
+This repo is public, and its git history starts from a squashed initial commit. `AGENTS.md` is provided publicly on the basis that it's contextual repo documentation rather than a disclosure of anything sensitive. Keep it that way — setup-specific values (service IDs, KV store IDs, tokens, temporary/preview hostnames such as `*.edgecompute.app`) must never be written here; document the env var *name* and where the value lives instead, as the "Secrets" section does. The production domain `compute-starter-kits.fastly.dev` is *not* in that category — it's public, discoverable from the Fastly CLI's own source, and documented in `README.md`.
 
 Kit sources under `starter-kits/` are maintained directly in this repo — edit them in place. The legacy repos are no longer a source of truth, and nothing here syncs from them.
 
@@ -31,7 +29,7 @@ Kit sources under `starter-kits/` are maintained directly in this repo — edit 
 ## Deployment and CI
 
 - **Deploying `edge/`** (the automatic CI path, and the manual `fastly compute publish` fallback): see the `deploy-edge` skill in `.claude/skills/deploy-edge/`. A full deploy must be preceded by a successful `publish-kv` run — the service reads from the KV store, not from `starter-kits/` directly.
-- **CI workflows** (`test-tools.yml`, `test-starter-kits.yml`, `main.yml`) and their per-language toolchain pinning, plus the **Dependabot update policy** (`dependabot.yml` — version updates capped at minor/patch, urgent fixes routed through security updates): see `.github/CLAUDE.md`, which loads automatically when working under `.github/`.
+- **CI workflows** (`test-tools.yml`, `test-starter-kits.yml`, `main.yml`) and their per-language toolchain pinning, plus the **Dependabot update policy** (`dependabot.yml` — version updates capped at minor/patch, urgent fixes routed through security updates). Read `.github/AGENTS.md` before you change files in `.github/`.
 - **Calling the Fastly KV Store REST API directly** (header names, `HEAD` support, metadata encoding, key listing): see the `fastly-kv-api` skill in `.claude/skills/fastly-kv-api/`.
 
 ## `[catalog]` table in kit `fastly.toml` files
@@ -95,7 +93,7 @@ Root-level `.env` (gitignored; template in `.env.example`) holds `FASTLY_API_TOK
 
 Nothing in the code loads `.env` automatically — source it into your shell before running these locally.
 
-This repo is public, so these three values are kept out of it entirely (not even as placeholders beyond `.env.example`'s empty template). In CI, they live in the `production` GitHub Environment's secrets (with required-reviewer protection on the `deploy-edge` job specifically, since that's the customer-facing deploy) rather than in a committed file — if any of these values ever change, update them there too, not just in `.env`.
+This repo is public, so these three values are kept out of it entirely (not even as placeholders beyond `.env.example`'s empty template). In CI, they live in the `production` GitHub Environment's secrets rather than in a committed file — if any of these values ever change, update them there too, not just in `.env`.
 
 ## Known gaps (don't "fix" silently — they're tracked, not accidents)
 

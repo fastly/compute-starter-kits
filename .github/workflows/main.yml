@@ -5,7 +5,7 @@ name: Publish KV data & deploy edge
 # (`needs: publish-kv`) and only when edge/ itself changed, or when forced manually --
 # this is deliberately ONE workflow with sequential jobs rather than two independently
 # `push`-triggered workflows, so a merge touching both starter-kits/** and edge/** can't
-# race and deploy edge/ against stale/incomplete KV data (see CLAUDE.md).
+# race and deploy edge/ against stale/incomplete KV data (see AGENTS.md).
 
 on:
   push:
